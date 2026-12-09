@@ -88,15 +88,14 @@ export const PalaceLayout: React.FC<PalaceLayoutProps> = ({
         <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-5 sm:px-8">
           <Link
             to="/"
-            className={`whitespace-nowrap tracking-wide ${
-              lang === 'en' ? 'font-calligraphy text-3xl sm:text-4xl' : 'font-display text-2xl'
-            }`}
+            className="font-calligraphy whitespace-nowrap text-3xl tracking-wide sm:text-4xl"
           >
             <span className={isDarkStage ? 'text-[#EFE0BE]' : 'text-[#7A2E3A]'}>
-              <span className="lg:hidden">{lang === 'en' ? 'R & M' : 'રૂ · મા'}</span>
+              <span className="lg:hidden">R &amp; M</span>
               <span className="hidden lg:inline">
-                {t(WEDDING_DATA.couple.groom.name, lang)} &amp;{' '}
-                {t(WEDDING_DATA.couple.bride.name, lang)}
+                {WEDDING_DATA.couple.groom.name.en}{' '}
+                <span className="gold-text">&amp;</span>{' '}
+                {WEDDING_DATA.couple.bride.name.en}
               </span>
             </span>
           </Link>
@@ -232,22 +231,26 @@ export const PalaceLayout: React.FC<PalaceLayoutProps> = ({
           >
             <Link
               to={prevRoute.to}
-              className={`px-6 py-8 text-left transition sm:px-12 sm:py-10 ${
+              className={`px-4 py-6 text-left transition sm:px-12 sm:py-10 ${
                 isDarkStage ? 'hover:bg-white/5' : 'hover:bg-[#E6DCC8]/55'
               }`}
             >
               <p className="eyebrow text-[#C9A76A]">← {lang === 'gu' ? 'અગાઉ' : 'Previous'}</p>
-              <p className="mt-1 font-display text-xl font-light sm:text-3xl">{prevRoute.label}</p>
+              <p className="mt-1 font-display text-lg font-light leading-tight sm:text-3xl">
+                {prevRoute.label}
+              </p>
             </Link>
 
             <Link
               to={nextRoute.to}
-              className={`px-6 py-8 text-right transition sm:px-12 sm:py-10 ${
+              className={`px-4 py-6 text-right transition sm:px-12 sm:py-10 ${
                 isDarkStage ? 'hover:bg-white/5' : 'hover:bg-[#E6DCC8]/55'
               }`}
             >
               <p className="eyebrow text-[#C9A76A]">{lang === 'gu' ? 'આગળ' : 'Next'} →</p>
-              <p className="mt-1 font-display text-xl font-light sm:text-3xl">{nextRoute.label}</p>
+              <p className="mt-1 font-display text-lg font-light leading-tight sm:text-3xl">
+                {nextRoute.label}
+              </p>
             </Link>
           </div>
         )}
@@ -267,7 +270,7 @@ export const PalaceLayout: React.FC<PalaceLayoutProps> = ({
           <p
             className={`mt-4 font-light text-[#F8F5EC] ${
               lang === 'en'
-                ? 'font-calligraphy text-5xl sm:text-7xl'
+                ? 'font-calligraphy text-[2.85rem] leading-[1.15] sm:text-7xl'
                 : 'font-display text-4xl sm:text-5xl'
             }`}
           >
@@ -308,21 +311,21 @@ export const PalaceLayout: React.FC<PalaceLayoutProps> = ({
         </div>
 
         {/* Symmetrical Layered Palace & Flanking Royal Elephants (Hathis on z-20 in front of Mahel z-10) */}
-        <div className="relative mx-auto mt-2 flex max-w-4xl items-end justify-center px-4">
+        <div className="relative mx-auto mt-4 flex max-w-4xl items-end justify-center px-2 sm:px-4">
           <img
             src={royalHathiImg}
             alt="Left Ceremonial Royal Hathi"
-            className="relative z-20 -mr-10 w-24 drop-shadow-[0_10px_20px_rgba(0,0,0,0.45)] sm:-mr-16 sm:w-44"
+            className="relative z-20 -mr-5 w-[24%] max-w-[96px] drop-shadow-[0_10px_20px_rgba(0,0,0,0.45)] sm:-mr-14 sm:max-w-[176px]"
           />
           <img
             src={marwadiMahelImg}
             alt="Marwadi Palace"
-            className="relative z-10 w-[60%] max-w-md sm:w-[50%]"
+            className="relative z-10 w-[56%] max-w-md sm:w-[50%]"
           />
           <img
             src={royalHathiImg}
             alt="Right Ceremonial Royal Hathi"
-            className="relative z-20 -ml-10 w-24 -scale-x-100 drop-shadow-[0_10px_20px_rgba(0,0,0,0.45)] sm:-ml-16 sm:w-44"
+            className="relative z-20 -ml-5 w-[24%] max-w-[96px] -scale-x-100 drop-shadow-[0_10px_20px_rgba(0,0,0,0.45)] sm:-ml-14 sm:max-w-[176px]"
           />
         </div>
       </footer>
@@ -333,7 +336,7 @@ export const PalaceLayout: React.FC<PalaceLayoutProps> = ({
         onClick={onToggleSound}
         aria-label={soundOn ? 'Pause wedding background music' : 'Play wedding background music'}
         title={soundOn ? 'Pause Music' : 'Play Music'}
-        className="fixed bottom-5 right-5 z-40 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[#C9A76A] bg-[#7A2E3A] text-[#EFE0BE] shadow-lg transition hover:scale-105 hover:bg-[#551E27]"
+        className="fixed bottom-4 right-4 z-40 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#C9A76A] bg-[#7A2E3A] text-[#EFE0BE] shadow-lg transition hover:scale-105 hover:bg-[#551E27] sm:bottom-5 sm:right-5 sm:h-12 sm:w-12"
       >
         {soundOn ? (
           <Music className="h-5 w-5 animate-pulse" />

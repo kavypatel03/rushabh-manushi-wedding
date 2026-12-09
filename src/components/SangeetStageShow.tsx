@@ -228,17 +228,17 @@ export const SangeetStageShow: React.FC<{ lang: Language }> = ({ lang }) => {
         aria-hidden="true"
       />
 
-      <div className="relative z-20 mx-auto max-w-5xl px-5 pt-10">
+      <div className="relative z-20 mx-auto max-w-5xl px-4 pt-16 sm:px-5 sm:pt-18">
         <div className="text-center">
           <p className="eyebrow text-[#EFE0BE]">
             {lang === 'gu'
               ? 'વેસ્ટર્ન પાર્ટી નાઈટ · લાઈટ એન્ડ સાઉન્ડ સ્ટેજ · પાયરો અને સ્કાયશોટ્સ'
               : 'Celebration 3 of 4 · Western Party Night · Light & Sound Stage'}
           </p>
-          <h1 className="mt-3 font-display text-5xl font-light text-[#F8F5EC] sm:text-7xl">
+          <h1 className="mt-2.5 font-display text-4xl font-light text-[#F8F5EC] sm:mt-3 sm:text-7xl">
             {lang === 'gu' ? 'સંગીત સંધ્યા' : 'Sangeet Party Night'}
           </h1>
-          <p className="mt-2 font-display text-xl italic text-[#EFE0BE] sm:text-2xl">
+          <p className="mt-2 font-display text-lg italic text-[#EFE0BE] sm:text-2xl">
             {lang === 'gu'
               ? 'બ્લેક ટક્સીડો અને ગોલ્ડ-આઈવરી આઉટફિટમાં વર-વધૂ ડાન્સ, પાયરો અને ડીજે નાઈટ'
               : 'Cocktail Beats, Cold Pyro, Skyshots & Western Dance Night'}
@@ -254,13 +254,14 @@ export const SangeetStageShow: React.FC<{ lang: Language }> = ({ lang }) => {
               {[0.55, 0.95, 0.7, 1, 0.65].map((r, i) => (
                 <motion.span
                   key={i}
-                  animate={{ height: [`${r * 30}%`, `${r * 98}%`, `${r * 35}%`] }}
+                  animate={{ scaleY: [0.3, r, 0.35] }}
                   transition={{
                     duration: beatSec * (0.78 + i * 0.12),
                     repeat: Infinity,
                     ease: 'easeInOut',
                   }}
-                  className="w-1.5 rounded-t bg-gradient-to-t from-[#A855F7] via-[#38BDF8] to-[#EFE0BE]"
+                  style={{ originY: 1 }}
+                  className="h-full w-1.5 rounded-t bg-gradient-to-t from-[#A855F7] via-[#38BDF8] to-[#EFE0BE]"
                 />
               ))}
             </div>
@@ -290,7 +291,7 @@ export const SangeetStageShow: React.FC<{ lang: Language }> = ({ lang }) => {
               </motion.span>
             </div>
 
-            <div className="relative flex min-h-[16rem] items-end justify-center pt-1 sm:min-h-[20rem]">
+            <div className="relative flex h-64 items-end justify-center pt-1 sm:h-80">
               {coupleLoaded ? (
                 <motion.img
                   src={westernCoupleImg}
@@ -334,13 +335,14 @@ export const SangeetStageShow: React.FC<{ lang: Language }> = ({ lang }) => {
               {[0.7, 1, 0.55, 0.92, 0.65].map((r, i) => (
                 <motion.span
                   key={i}
-                  animate={{ height: [`${r * 30}%`, `${r * 98}%`, `${r * 35}%`] }}
+                  animate={{ scaleY: [0.3, r, 0.35] }}
                   transition={{
                     duration: beatSec * (0.74 + i * 0.14),
                     repeat: Infinity,
                     ease: 'easeInOut',
                   }}
-                  className="w-1.5 rounded-t bg-gradient-to-t from-[#F43F5E] via-[#C9A76A] to-[#EFE0BE]"
+                  style={{ originY: 1 }}
+                  className="h-full w-1.5 rounded-t bg-gradient-to-t from-[#F43F5E] via-[#C9A76A] to-[#EFE0BE]"
                 />
               ))}
             </div>
@@ -348,45 +350,63 @@ export const SangeetStageShow: React.FC<{ lang: Language }> = ({ lang }) => {
           </div>
         </div>
 
+        {/* Compact Mobile Light & Sound Equalizer Strip (fixed h-7 container + GPU scaleY prevents page bounce) */}
+        <div className="mt-5 flex h-7 items-center justify-center gap-1.5 sm:hidden" aria-hidden="true">
+          {[0.45, 0.85, 0.6, 1, 0.72, 0.9, 0.5, 0.8].map((r, i) => (
+            <motion.span
+              key={`mob-eq-${i}`}
+              animate={{ scaleY: [0.35 * r, r, 0.35 * r] }}
+              transition={{
+                duration: beatSec * (0.75 + i * 0.08),
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+              className="h-6 w-1.5 rounded-full bg-gradient-to-t from-[#A855F7] via-[#38BDF8] to-[#EFE0BE]"
+            />
+          ))}
+        </div>
+
         {/* Stage Controls */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-6 flex flex-col items-center justify-center gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
           <button
             type="button"
             onClick={triggerPyroSalvo}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#EFE0BE] bg-[#7A2E3A] px-5 py-2.5 text-xs tracking-wider text-[#F8F5EC] shadow-[0_0_24px_rgba(201,167,106,0.35)] transition hover:bg-[#551E27]"
+            className="inline-flex w-full max-w-xs cursor-pointer items-center justify-center gap-2 rounded-full border border-[#EFE0BE] bg-[#7A2E3A] px-5 py-2.5 text-xs tracking-wider text-[#F8F5EC] shadow-[0_0_24px_rgba(201,167,106,0.35)] transition hover:bg-[#551E27] sm:w-auto sm:max-w-none"
           >
             <Flame className="h-4 w-4 text-[#EFE0BE]" />
             {lang === 'gu' ? 'પાયરો અને સ્કાયશોટ્સ ચલાવો' : 'Launch Pyro & Skyshots'}
           </button>
 
-          <button
-            type="button"
-            onClick={() => setTempo((p) => (p === 'party' ? 'waltz' : 'party'))}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#C9A76A]/60 bg-[#0D152B]/85 px-4 py-2 text-xs tracking-wider text-[#EFE0BE] transition hover:bg-[#C9A76A]/20"
-          >
-            <Sparkles className="h-3.5 w-3.5 text-[#38BDF8]" />
-            {tempo === 'party'
-              ? lang === 'gu'
-                ? 'તાલ: પાર્ટી ડાન્સ'
-                : 'Tempo: Cocktail Party Beat'
-              : lang === 'gu'
-                ? 'તાલ: સ્લો વોલ્ટ્ઝ'
-                : 'Tempo: Romantic Slow Dance'}
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => setTempo((p) => (p === 'party' ? 'waltz' : 'party'))}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#C9A76A]/60 bg-[#0D152B]/85 px-3.5 py-2 text-[11px] tracking-wider text-[#EFE0BE] transition hover:bg-[#C9A76A]/20 sm:px-4 sm:text-xs"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-[#38BDF8]" />
+              {tempo === 'party'
+                ? lang === 'gu'
+                  ? 'તાલ: પાર્ટી ડાન્સ'
+                  : 'Tempo: Party Beat'
+                : lang === 'gu'
+                  ? 'તાલ: સ્લો વોલ્ટ્ઝ'
+                  : 'Tempo: Slow Dance'}
+            </button>
 
-          <button
-            type="button"
-            onClick={() => setPyroActive((p) => !p)}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#38BDF8]/45 bg-[#0D152B]/85 px-4 py-2 text-xs tracking-wider text-[#BAE6FD]"
-          >
-            {pyroActive
-              ? lang === 'gu'
-                ? 'કોલ્ડ પાયરો: ચાલુ'
-                : 'Cold Pyro: ON'
-              : lang === 'gu'
-                ? 'કોલ્ડ પાયરો: બંધ'
-                : 'Cold Pyro: OFF'}
-          </button>
+            <button
+              type="button"
+              onClick={() => setPyroActive((p) => !p)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#38BDF8]/45 bg-[#0D152B]/85 px-3.5 py-2 text-[11px] tracking-wider text-[#BAE6FD] sm:px-4 sm:text-xs"
+            >
+              {pyroActive
+                ? lang === 'gu'
+                  ? 'કોલ્ડ પાયરો: ચાલુ'
+                  : 'Cold Pyro: ON'
+                : lang === 'gu'
+                  ? 'કોલ્ડ પાયરો: બંધ'
+                  : 'Cold Pyro: OFF'}
+            </button>
+          </div>
         </div>
       </div>
     </section>

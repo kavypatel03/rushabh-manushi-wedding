@@ -25,23 +25,23 @@ export const MandapMuhuratPage: React.FC = () => {
         <ToranGarland />
         <MandalaWatermark dark className="absolute left-1/2 top-1/2 h-[36rem] w-[36rem] -translate-x-1/2 -translate-y-1/2 opacity-50" />
 
-        <div className="relative z-10 mx-auto max-w-3xl px-6 pt-10">
-          <div className="flex items-center justify-center gap-4">
-            <SathiyaSymbol dark className="h-8 w-8" />
+        <div className="relative z-10 mx-auto max-w-3xl px-5 pt-6 sm:px-6 sm:pt-10">
+          <div className="flex items-center justify-center gap-3 sm:gap-4">
+            <SathiyaSymbol dark className="h-7 w-7 sm:h-8 sm:w-8" />
             <p className="eyebrow text-[#EFE0BE]">
               {lang === 'gu' ? 'પ્રસંગ ૧ · મંગલ પ્રારંભ' : 'Celebration 1 of 4'}
             </p>
-            <SathiyaSymbol dark className="h-8 w-8" />
+            <SathiyaSymbol dark className="h-7 w-7 sm:h-8 sm:w-8" />
           </div>
 
-          <div className="mx-auto my-8 flex items-center justify-center gap-4">
+          <div className="mx-auto my-6 flex items-center justify-center gap-4 sm:my-8">
             <img
               src={bloomMarigoldImg}
               alt=""
               aria-hidden="true"
               className="float-soft hidden h-16 w-16 object-contain sm:block"
             />
-            <div className="flex h-52 w-52 items-center justify-center overflow-hidden rounded-full border-4 border-[#C9A76A] bg-[#F8F5EC] p-6 shadow-[0_0_0_10px_rgba(201,167,106,0.22)] sm:h-72 sm:w-72 sm:p-8">
+            <div className="flex h-44 w-44 items-center justify-center overflow-hidden rounded-full border-4 border-[#C9A76A] bg-[#F8F5EC] p-5 shadow-[0_0_0_10px_rgba(201,167,106,0.22)] sm:h-72 sm:w-72 sm:p-8">
               <img
                 src={mandapImg}
                 alt="Mandap Muhurat brass kalash and canopy"
@@ -118,7 +118,7 @@ export const MandapMuhuratPage: React.FC = () => {
           </div>
 
           <div className="space-y-5">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center justify-center gap-3 md:justify-start">
               <MangalKalashSymbol className="h-9 w-9" />
               <p className="eyebrow text-[#8A6B36]">
                 {lang === 'gu' ? 'વિધિ ક્રમ' : 'The Programme'}
@@ -137,7 +137,7 @@ export const MandapMuhuratPage: React.FC = () => {
               </div>
             ))}
 
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href={ceremony.mapUrl}
                 target="_blank"

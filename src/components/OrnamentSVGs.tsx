@@ -55,21 +55,21 @@ export const GoldDiamondDivider: React.FC<{ dark?: boolean; className?: string }
 };
 
 export const FloralCardCorners: React.FC<{ sizeClass?: string }> = ({
-  sizeClass = 'w-20 sm:w-24',
+  sizeClass = 'w-16 sm:w-22',
 }) => (
   <>
-    <img
-      src={floralCornerImg}
-      alt=""
+    <div
+      className={`pointer-events-none absolute left-[4px] top-[4px] z-[1] select-none ${sizeClass}`}
       aria-hidden="true"
-      className={`petal-sway pointer-events-none absolute -left-2 -top-2 select-none ${sizeClass}`}
-    />
-    <img
-      src={floralCornerImg}
-      alt=""
+    >
+      <img src={floralCornerImg} alt="" className="petal-sway block h-auto w-full" />
+    </div>
+    <div
+      className={`pointer-events-none absolute bottom-[4px] right-[4px] z-[1] origin-center rotate-180 select-none ${sizeClass}`}
       aria-hidden="true"
-      className={`petal-sway pointer-events-none absolute -bottom-2 -right-2 rotate-180 select-none ${sizeClass}`}
-    />
+    >
+      <img src={floralCornerImg} alt="" className="petal-sway block h-auto w-full" />
+    </div>
   </>
 );
 

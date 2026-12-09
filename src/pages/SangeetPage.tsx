@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CalendarDays, Clock, MapPin, MessageCircle, Music2, Shirt } from 'lucide-react';
+import { CalendarDays, Clock, MapPin, MessageCircle, Music2 } from 'lucide-react';
 import dholakShehnaiImg from '../assets/custom/dholak-shehnai.webp';
 import { SangeetStageShow } from '../components/SangeetStageShow';
 import { useLanguage } from '../context/LanguageContext';
@@ -65,40 +65,19 @@ export const SangeetPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. Western Party Lineup & Black-Tie Dress Code */}
+      {/* 3. Western Party Lineup & Night Programme */}
       <section className="border-t border-[#C9A76A]/25 bg-[#060916] px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-2">
-          <div className="flex flex-col items-center space-y-5">
+          <div className="flex flex-col items-center justify-center">
             <img
               src={dholakShehnaiImg}
               alt="Dholak, Tabla & Shehnai"
-              className="float-soft w-60 sm:w-72"
+              className="float-soft w-64 drop-shadow-[0_12px_28px_rgba(201,167,106,0.2)] sm:w-80"
             />
-
-            {/* Western Dress Code Box */}
-            <div className="w-full rounded-2xl border border-[#C9A76A]/35 bg-[#0D142B] p-5 text-center">
-              <div className="inline-flex items-center gap-2 text-[#EFE0BE]">
-                <Shirt className="h-4 w-4" />
-                <span className="eyebrow">{lang === 'gu' ? 'વેસ્ટર્ન પાર્ટી પહેરવેશ' : 'Western Dress Code'}</span>
-              </div>
-              <p className="mt-2 text-xs text-[#F8F5EC]/80">{t(ceremony.attire.forHer, lang)}</p>
-              <p className="mt-1 text-xs text-[#F8F5EC]/80">{t(ceremony.attire.forHim, lang)}</p>
-              <div className="mt-3 flex flex-wrap justify-center gap-2">
-                {ceremony.attire.palette.map((sw) => (
-                  <span
-                    key={sw.hex}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/40 px-2.5 py-0.5 text-[10px]"
-                  >
-                    <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: sw.hex }} />
-                    {t(sw.name, lang)}
-                  </span>
-                ))}
-              </div>
-            </div>
           </div>
 
           <div className="space-y-4">
-            <p className="eyebrow text-[#EFE0BE]">
+            <p className="eyebrow text-center text-[#EFE0BE] md:text-left">
               {lang === 'gu' ? 'સંગીત પાર્ટી કાર્યક્રમ' : 'The Programme'}
             </p>
             {ceremony.rituals.map((step) => (
@@ -143,7 +122,7 @@ export const SangeetPage: React.FC = () => {
               </button>
             </form>
 
-            <div className="flex flex-wrap gap-3 pt-1">
+            <div className="flex flex-col items-stretch gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href={ceremony.mapUrl}
                 target="_blank"
@@ -157,7 +136,7 @@ export const SangeetPage: React.FC = () => {
                 href={ceremony.calendarUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#EFE0BE]/50 px-5 py-2.5 text-xs tracking-wider text-[#EFE0BE] transition hover:bg-white/10"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#EFE0BE]/50 px-5 py-2.5 text-center text-xs tracking-wider text-[#EFE0BE] transition hover:bg-white/10"
               >
                 {lang === 'gu' ? 'કેલેન્ડરમાં ઉમેરો' : 'Add to Calendar'}
               </a>

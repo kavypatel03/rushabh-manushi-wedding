@@ -32,12 +32,6 @@ export interface RitualStep {
   description: BilingualText;
 }
 
-export interface AttireGuide {
-  forHer: BilingualText;
-  forHim: BilingualText;
-  palette: { name: BilingualText; hex: string }[];
-}
-
 export interface CeremonyConfig {
   id: 'mandap' | 'haldi' | 'sangeet' | 'wedding';
   route: CeremonyRoute;
@@ -55,7 +49,6 @@ export interface CeremonyConfig {
   calendarUrl: string;
   rituals: RitualStep[];
   highlights: BilingualText[];
-  attire: AttireGuide;
 }
 
 export function buildGoogleCalendarUrl(params: {
@@ -319,21 +312,6 @@ export const WEDDING_DATA = {
         { en: 'Mango-leaf toran & brass Kalash sthapana', gu: 'આસોપાલવ તોરણ અને કળશ સ્થાપના' },
         { en: 'Sacred morning puja at Navapara home', gu: 'નિવાસ સ્થાને પવિત્ર સવારનું પૂજન' },
       ],
-      attire: {
-        forHer: {
-          en: 'Bandhani, Patola, or red-gold traditional silk saree',
-          gu: 'બાંધણી, પટોળું અથવા લાલ-સોનેરી સિલ્ક સાડી',
-        },
-        forHim: {
-          en: 'Saffron or ivory silk kurta with traditional bandi',
-          gu: 'કેસરી કે આઈવરી સિલ્ક કુર્તા-પાયજામા અને બંડી',
-        },
-        palette: [
-          { name: { en: 'Emerald', gu: 'પન્ના લીલો' }, hex: '#0F5132' },
-          { name: { en: 'Temple Red', gu: 'સિંદૂર લાલ' }, hex: '#8B1E2B' },
-          { name: { en: 'Brass Gold', gu: 'સોનેરી' }, hex: '#C9962C' },
-        ],
-      },
     },
     {
       id: 'haldi',
@@ -360,7 +338,7 @@ export const WEDDING_DATA = {
         gu: 'નિવાસ સ્થાને (૧૦:૦૦) · ભોજન: રૂદ્રાક્ષ ફાર્મ (૧૨:૦૦)',
       },
       venueAddress: {
-        en: `${VENUES.rudraksh.name}, ${VENUES.rudraksh.address.en}`,
+        en: `${VENUES.rudraksh.name.en}, ${VENUES.rudraksh.address.en}`,
         gu: `${VENUES.rudraksh.name.gu}, ${VENUES.rudraksh.address.gu}`,
       },
       mapUrl: VENUES.rudraksh.mapUrl,
@@ -401,33 +379,17 @@ export const WEDDING_DATA = {
         { en: 'Marigold & rose petal shower celebration', gu: 'ગલગોટા અને ગુલાબની પાંખડીઓનો વરસાદ' },
         { en: '12:00 PM Wedding Lunch at Rudraksh Farm', gu: 'બપોરે ૧૨:૦૦ કલાકે રૂદ્રાક્ષ ફાર્મમાં ભોજન' },
       ],
-      attire: {
-        forHer: {
-          en: 'Sunny yellow floral lehenga or kurti with mogra flower jewellery',
-          gu: 'પીળો ફ્લોરલ ચણિયાચોળી કે કુર્તી અને ફૂલોના ઘરેણાં',
-        },
-        forHim: {
-          en: 'Mustard yellow or cream floral kurta with white pyjama',
-          gu: 'પીળો અથવા ક્રીમ ફ્લોરલ કુર્તો અને સફેદ પાયજામો',
-        },
-        palette: [
-          { name: { en: 'Turmeric', gu: 'હળદર પીળો' }, hex: '#F4B41A' },
-          { name: { en: 'Marigold', gu: 'ગલગોટા' }, hex: '#EA580C' },
-          { name: { en: 'Rose Pink', gu: 'ગુલાબી' }, hex: '#DB2777' },
-          { name: { en: 'Leaf Green', gu: 'લીલો' }, hex: '#157347' },
-        ],
-      },
     },
     {
       id: 'sangeet',
       route: '/sangeet',
       title: { en: 'Sangeet Party Night', gu: 'સંગીત પાર્ટી નાઈટ' },
       subtitle: {
-        en: 'Black-Tie Western Night, Light & Sound Stage',
+        en: 'Western Party Night · Light & Sound Stage',
         gu: 'વેસ્ટર્ન પાર્ટી નાઈટ, લાઈટ એન્ડ સાઉન્ડ અને પાયરો',
       },
       tagline: {
-        en: 'Under concert spotlights & skyshots—black tuxedos, gold-ivory couture, Pyro & DJ beats!',
+        en: 'Under concert spotlights & skyshots—cold pyro fountains, live DJ beats & celebration!',
         gu: 'લાઈટ-સાઉન્ડ સ્ટેજ, પાયરો, સ્કાયશોટ્સ અને વર-વધૂ સ્પેશિયલ ડાન્સ.',
       },
       dayLabel: { en: 'Day 1 · 7:00 PM Night', gu: 'દિવસ ૧ · સાંજે ૭:૦૦' },
@@ -475,24 +437,8 @@ export const WEDDING_DATA = {
       ],
       highlights: [
         { en: 'Night Light & Sound stage with cold pyro & skyshots', gu: 'રાત્રિ લાઈટ-સાઉન્ડ સ્ટેજ, પાયરો અને સ્કાયશોટ્સ' },
-        { en: 'Black tuxedo & gold-ivory Western Party theme', gu: 'બ્લેક ટક્સીડો અને ગોલ્ડ-આઈવરી વેસ્ટર્ન પાર્ટી થીમ' },
+        { en: 'Illuminated dance floor, Garba & fireworks finale', gu: 'લાઈવ મ્યુઝિક, ગરબા અને આકાશી આતશબાજી' },
       ],
-      attire: {
-        forHer: {
-          en: 'Gold-based ivory evening gown, champagne shimmer saree or couture dress',
-          gu: 'ગોલ્ડ-આઈવરી ઈવનિંગ ગાઉન અથવા શેમ્પેઈન શિમર આઉટફિટ',
-        },
-        forHim: {
-          en: 'Tailored black tuxedo, crisp ivory shirt & bow tie',
-          gu: 'બ્લેક ટક્સીડો, આઈવરી શર્ટ અને બો-ટાઈ',
-        },
-        palette: [
-          { name: { en: 'Black Tuxedo', gu: 'બ્લેક ટક્સીડો' }, hex: '#111827' },
-          { name: { en: 'Champagne Gold', gu: 'શેમ્પેઈન ગોલ્ડ' }, hex: '#C9A76A' },
-          { name: { en: 'Silk Ivory', gu: 'આઈવરી' }, hex: '#F8F5EC' },
-          { name: { en: 'Midnight Rose', gu: 'રોઝ ગોલ્ડ' }, hex: '#7A2E3A' },
-        ],
-      },
     },
     {
       id: 'wedding',
@@ -568,22 +514,6 @@ export const WEDDING_DATA = {
         { en: '4:30 PM Jaan from Jasoliya Parivar no Madh', gu: 'બપોરે ૪:૩૦ કલાકે જાસોલીયા પરિવારના મઢથી જાન' },
         { en: '7:00 PM Hast Melap at Rudraksh Farm', gu: 'સાંજે ૭:૦૦ કલાકે રૂદ્રાક્ષ ફાર્મ ખાતે હસ્ત મેળાપ' },
       ],
-      attire: {
-        forHer: {
-          en: 'Panetar, Gharchola, Banarasi silk saree or royal bridal lehenga',
-          gu: 'પાનેતર, ઘરચોળું, બનારસી સાડી કે રોયલ લહેંગા',
-        },
-        forHim: {
-          en: 'Ivory or emerald royal sherwani with safa & stole',
-          gu: 'શાહી શેરવાની, સાફો અને કલાત્મક સ્ટોલ',
-        },
-        palette: [
-          { name: { en: 'Sindoor Red', gu: 'સિંદૂર લાલ' }, hex: '#8B1E2B' },
-          { name: { en: 'Royal Emerald', gu: 'શાહી લીલો' }, hex: '#0F5132' },
-          { name: { en: 'Zari Gold', gu: 'ઝરી સોનેરી' }, hex: '#C9962C' },
-          { name: { en: 'Silk Ivory', gu: 'ક્રીમ' }, hex: '#FCF8F0' },
-        ],
-      },
     },
   ] satisfies CeremonyConfig[],
 };

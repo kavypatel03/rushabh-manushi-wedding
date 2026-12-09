@@ -55,7 +55,7 @@ export const RoyalEntrance: React.FC<RoyalEntranceProps> = ({ isOpen, onUnveil }
           src={royalHathiImg}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-4 left-4 w-36 opacity-85 sm:bottom-8 sm:left-10 sm:w-56"
+          className="pointer-events-none absolute bottom-2 left-2 w-24 opacity-70 sm:bottom-8 sm:left-10 sm:w-56 sm:opacity-85"
         />
       </div>
 
@@ -69,7 +69,7 @@ export const RoyalEntrance: React.FC<RoyalEntranceProps> = ({ isOpen, onUnveil }
           src={royalHathiImg}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-4 right-4 w-36 -scale-x-100 opacity-85 sm:bottom-8 sm:right-10 sm:w-56"
+          className="pointer-events-none absolute bottom-2 right-2 w-24 -scale-x-100 opacity-70 sm:bottom-8 sm:right-10 sm:w-56 sm:opacity-85"
         />
       </div>
 
@@ -121,10 +121,10 @@ export const RoyalEntrance: React.FC<RoyalEntranceProps> = ({ isOpen, onUnveil }
         <p className="eyebrow text-[#EFE0BE]">{t(WEDDING_DATA.invocations.primary, lang)}</p>
 
         <h1
-          className={`mt-5 font-light tracking-wide text-[#F8F5EC] ${
+          className={`mt-4 font-light tracking-wide text-[#F8F5EC] ${
             lang === 'en'
-              ? 'font-calligraphy text-6xl leading-[1.12] sm:text-8xl'
-              : 'font-display text-5xl sm:text-7xl'
+              ? 'font-calligraphy text-[3rem] leading-[1.15] sm:text-8xl'
+              : 'font-display text-4xl sm:text-7xl'
           }`}
         >
           {t(WEDDING_DATA.couple.groom.name, lang)}{' '}
@@ -132,14 +132,14 @@ export const RoyalEntrance: React.FC<RoyalEntranceProps> = ({ isOpen, onUnveil }
           {t(WEDDING_DATA.couple.bride.name, lang)}
         </h1>
 
-        <p className="eyebrow mt-4 text-[#EFE0BE]/85">
+        <p className="eyebrow mt-3 max-w-xs text-[#EFE0BE]/85 sm:mt-4 sm:max-w-none">
           {t(WEDDING_DATA.brand.weddingDateDisplay, lang)} · {t(WEDDING_DATA.brand.city, lang)}
         </p>
 
         <button
           type="button"
           onClick={() => handleOpen(true)}
-          className="seal-pulse mt-10 flex h-28 w-28 cursor-pointer flex-col items-center justify-center rounded-full border-2 border-[#C9A76A] bg-[#551E27] px-2 text-center text-[#EFE0BE] shadow-2xl transition-transform duration-300 hover:scale-105"
+          className="seal-pulse mt-7 flex h-24 w-24 cursor-pointer flex-col items-center justify-center rounded-full border-2 border-[#C9A76A] bg-[#551E27] px-2 text-center text-[#EFE0BE] shadow-2xl transition-transform duration-300 hover:scale-105 sm:mt-10 sm:h-28 sm:w-28"
         >
           <span className="eyebrow text-[0.58rem] leading-relaxed tracking-[0.22em]">
             {lang === 'gu' ? 'પત્રિકા' : 'OPEN'}

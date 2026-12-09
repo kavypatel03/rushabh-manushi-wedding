@@ -56,19 +56,19 @@ export const HaldiPage: React.FC = () => {
         <ToranGarland />
         <MandalaWatermark className="absolute left-1/2 top-1/2 h-[36rem] w-[36rem] -translate-x-1/2 -translate-y-1/2 opacity-45" />
 
-        <div className="relative z-10 mx-auto max-w-3xl px-6 pt-10">
+        <div className="relative z-10 mx-auto max-w-3xl px-5 pt-6 sm:px-6 sm:pt-10">
           <p className="eyebrow text-[#8A6B36]">
             {lang === 'gu' ? 'પ્રસંગ ૨ · હળદર અને ભોજન' : 'Celebration 2 of 4 · Golden Haldi'}
           </p>
 
-          <div className="mx-auto my-8 flex items-center justify-center gap-4">
+          <div className="mx-auto my-6 flex items-center justify-center gap-4 sm:my-8">
             <img
               src={bloomMarigoldImg}
               alt=""
               aria-hidden="true"
               className="float-soft hidden h-16 w-16 object-contain sm:block"
             />
-            <div className="flex h-52 w-52 items-center justify-center overflow-hidden rounded-full border-4 border-[#C9A76A] bg-[#F8F5EC] p-6 shadow-[0_0_0_10px_rgba(201,167,106,0.25)] sm:h-72 sm:w-72 sm:p-8">
+            <div className="flex h-44 w-44 items-center justify-center overflow-hidden rounded-full border-4 border-[#C9A76A] bg-[#F8F5EC] p-5 shadow-[0_0_0_10px_rgba(201,167,106,0.25)] sm:h-72 sm:w-72 sm:p-8">
               <img
                 src={haldiImg}
                 alt="Fun With Haldi brass urli and floral garlands"
@@ -159,7 +159,7 @@ export const HaldiPage: React.FC = () => {
           </div>
 
           <div className="space-y-5">
-            <p className="eyebrow text-[#7A2E3A]">
+            <p className="eyebrow text-center text-[#7A2E3A] md:text-left">
               {lang === 'gu' ? 'વિધિ ક્રમ' : 'The Programme'}
             </p>
             {ceremony.rituals.map((step) => (
@@ -174,7 +174,7 @@ export const HaldiPage: React.FC = () => {
               </div>
             ))}
 
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href={ceremony.mapUrl}
                 target="_blank"

@@ -268,19 +268,19 @@ export const WeddingFireshowVarmala: React.FC<{ lang: Language }> = ({ lang }) =
   return (
     <section className="relative overflow-hidden border-b-2 border-[#C9A76A] bg-gradient-to-b from-[#FDFBF6] via-[#F4ECDC] to-[#E6DCC8] pb-14 text-[#2D181C]">
       {/* Heavy Royal Double Filigree Inner Border */}
-      <div className="pointer-events-none absolute inset-3 z-20 rounded-3xl border border-[#C9A76A]/60 sm:inset-5" />
-      <img
-        src={floralCornerImg}
-        alt=""
+      <div className="pointer-events-none absolute inset-2.5 z-20 rounded-2xl border border-[#C9A76A]/60 sm:inset-5 sm:rounded-3xl" />
+      <div
+        className="pointer-events-none absolute left-2.5 top-12 z-20 w-14 opacity-70 sm:left-5 sm:top-16 sm:w-36 sm:opacity-90"
         aria-hidden="true"
-        className="petal-sway pointer-events-none absolute left-2 top-12 z-20 w-24 opacity-90 sm:w-36"
-      />
-      <img
-        src={floralCornerImg}
-        alt=""
+      >
+        <img src={floralCornerImg} alt="" className="petal-sway block h-auto w-full" />
+      </div>
+      <div
+        className="pointer-events-none absolute right-2.5 top-12 z-20 w-14 origin-center -scale-x-100 opacity-70 sm:right-5 sm:top-16 sm:w-36 sm:opacity-90"
         aria-hidden="true"
-        className="petal-sway pointer-events-none absolute right-2 top-12 z-20 w-24 -scale-x-100 opacity-90 sm:w-36"
-      />
+      >
+        <img src={floralCornerImg} alt="" className="petal-sway block h-auto w-full" />
+      </div>
 
       <ToranGarland />
 
@@ -291,24 +291,24 @@ export const WeddingFireshowVarmala: React.FC<{ lang: Language }> = ({ lang }) =
         aria-hidden="true"
       />
 
-      <div className="relative z-20 mx-auto max-w-6xl px-5 pt-6">
+      <div className="relative z-20 mx-auto max-w-6xl px-4 pt-5 sm:px-5 sm:pt-6">
         <div className="text-center">
-          <div className="mb-3 flex items-center justify-center gap-4">
-            <SathiyaSymbol className="h-9 w-9 sm:h-11 sm:w-11" />
+          <div className="mb-3 flex items-center justify-center gap-2.5 sm:gap-4">
+            <SathiyaSymbol className="h-7 w-7 shrink-0 sm:h-11 sm:w-11" />
             <p className="eyebrow text-[#8A6B36]">
               {lang === 'gu'
                 ? 'પ્રસંગ ૪ · શાહી લગ્ન દરબાર · આતશબાજી અને વરમાળા'
                 : 'Celebration 4 of 4 · Shahi Darbar, Fireshow & Varmala'}
             </p>
-            <SathiyaSymbol className="h-9 w-9 sm:h-11 sm:w-11" />
+            <SathiyaSymbol className="h-7 w-7 shrink-0 sm:h-11 sm:w-11" />
           </div>
 
-          <h1 className="font-display text-5xl font-light text-[#7A2E3A] sm:text-7xl">
+          <h1 className="font-display text-4xl font-light text-[#7A2E3A] sm:text-7xl">
             {lang === 'gu' ? 'માંગલ પરિણય · શુભ લગ્ન' : 'Royal Wedding Day'}
           </h1>
           <p
             className={`mt-2 font-light text-[#8A6B36] ${
-              lang === 'en' ? 'font-calligraphy text-4xl sm:text-5xl' : 'font-display text-2xl italic'
+              lang === 'en' ? 'font-calligraphy text-3xl leading-snug sm:text-5xl' : 'font-display text-xl italic sm:text-2xl'
             }`}
           >
             {lang === 'gu'
@@ -338,7 +338,7 @@ export const WeddingFireshowVarmala: React.FC<{ lang: Language }> = ({ lang }) =
             />
           </div>
 
-          <div className="relative z-20 -mt-28 flex w-full items-end justify-center sm:-mt-52">
+          <div className="relative z-20 -mt-12 flex w-full items-end justify-center sm:-mt-40 md:-mt-52">
             <img
               src={royalGhodaImg}
               alt="Ceremonial Baraat Horse"
@@ -346,20 +346,20 @@ export const WeddingFireshowVarmala: React.FC<{ lang: Language }> = ({ lang }) =
             />
 
             {/* Animated Dulha & Dulhan Varmala Exchange over Havan */}
-            <div className="relative z-30 mx-2 flex items-end justify-center sm:mx-6">
+            <div className="relative z-30 mx-1 flex items-end justify-center sm:mx-6">
               <motion.div
                 animate={{ scale: [0.9, 1.15, 0.9], opacity: [0.45, 0.8, 0.45] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-                className="pointer-events-none absolute left-1/2 top-1/3 h-44 w-44 -translate-x-1/2 rounded-full bg-radial from-[#FDFBF6]/90 via-[#EFE0BE]/60 to-transparent blur-2xl"
+                className="pointer-events-none absolute left-1/2 top-1/3 h-32 w-32 -translate-x-1/2 rounded-full bg-radial from-[#FDFBF6]/90 via-[#EFE0BE]/60 to-transparent blur-2xl sm:h-44 sm:w-44"
               />
 
               <motion.img
                 src={dulhaVarmalaImg}
                 alt="Rushabh holding Varmala garland"
                 animate={{
-                  x: [0, 20, 20, 0],
+                  x: [0, 12, 12, 0],
                   y: [0, -5, -2, 0],
-                  rotate: [0, 2.8, 2.8, 0],
+                  rotate: [0, 2.4, 2.4, 0],
                 }}
                 transition={{
                   duration: 6,
@@ -367,21 +367,21 @@ export const WeddingFireshowVarmala: React.FC<{ lang: Language }> = ({ lang }) =
                   times: [0, 0.4, 0.78, 1],
                   ease: 'easeInOut',
                 }}
-                className="relative z-10 h-60 w-auto drop-shadow-[0_14px_28px_rgba(45,24,28,0.28)] sm:h-84"
+                className="relative z-10 h-40 w-auto drop-shadow-[0_14px_28px_rgba(45,24,28,0.28)] sm:h-64 md:h-84"
               />
 
               {/* Sacred Agni Havan Kund Between Couple */}
-              <div className="relative z-20 -mx-5 mb-2 flex flex-col items-center sm:-mx-6">
-                <AgniHavanKundSymbol className="h-14 w-14 drop-shadow-md sm:h-16 sm:w-16" />
+              <div className="relative z-20 -mx-3 mb-2 flex flex-col items-center sm:-mx-6">
+                <AgniHavanKundSymbol className="h-10 w-10 drop-shadow-md sm:h-16 sm:w-16" />
               </div>
 
               <motion.img
                 src={dulhanVarmalaImg}
                 alt="Manushi holding Varmala garland"
                 animate={{
-                  x: [0, -20, -20, 0],
+                  x: [0, -12, -12, 0],
                   y: [0, -5, -2, 0],
-                  rotate: [0, -2.8, -2.8, 0],
+                  rotate: [0, -2.4, -2.4, 0],
                 }}
                 transition={{
                   duration: 6,
@@ -389,7 +389,7 @@ export const WeddingFireshowVarmala: React.FC<{ lang: Language }> = ({ lang }) =
                   times: [0, 0.4, 0.78, 1],
                   ease: 'easeInOut',
                 }}
-                className="relative z-10 h-60 w-auto drop-shadow-[0_14px_28px_rgba(45,24,28,0.28)] sm:h-84"
+                className="relative z-10 h-40 w-auto drop-shadow-[0_14px_28px_rgba(45,24,28,0.28)] sm:h-64 md:h-84"
               />
             </div>
 
@@ -401,13 +401,13 @@ export const WeddingFireshowVarmala: React.FC<{ lang: Language }> = ({ lang }) =
             />
           </div>
 
-          <p className="mt-4 text-center font-display text-xl italic text-[#7A2E3A]">
+          <p className="mt-4 px-2 text-center font-display text-lg italic text-[#7A2E3A] sm:text-xl">
             {lang === 'gu'
               ? '“શુભ વરમાળા અને પવિત્ર અગ્નિની સાક્ષીએ બે હૃદયોનું મિલન”'
               : '“Beneath sacred garlands and the Vedic Agni, two souls unite forever.”'}
           </p>
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-5 flex w-full max-w-xs flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center">
             <button
               type="button"
               onClick={launchGrandFinale}

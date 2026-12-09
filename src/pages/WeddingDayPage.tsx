@@ -31,13 +31,13 @@ export const WeddingDayPage: React.FC = () => {
       <WeddingFireshowVarmala lang={lang} />
 
       {/* 2. Illuminated Light Darbar Sacred Hindu Trio Cards */}
-      <section className="bg-aurora-light mx-auto max-w-5xl px-6 py-14 sm:py-20">
-        <div className="mb-9 flex flex-wrap items-center justify-center gap-6">
-          <SathiyaSymbol className="h-10 w-10" />
-          <MangalKalashSymbol className="h-11 w-11" />
-          <img src={ganeshaImg} alt="Lord Ganesha" className="float-soft h-16 w-auto drop-shadow" />
-          <AgniHavanKundSymbol className="h-11 w-11" />
-          <SaptapadiSymbol className="h-10 w-10" />
+      <section className="bg-aurora-light mx-auto max-w-5xl px-5 py-14 sm:px-6 sm:py-20">
+        <div className="mb-8 flex flex-wrap items-center justify-center gap-3.5 sm:mb-9 sm:gap-6">
+          <SathiyaSymbol className="h-8 w-8 sm:h-10 sm:w-10" />
+          <MangalKalashSymbol className="h-9 w-9 sm:h-11 sm:w-11" />
+          <img src={ganeshaImg} alt="Lord Ganesha" className="float-soft h-14 w-auto drop-shadow sm:h-16" />
+          <AgniHavanKundSymbol className="h-9 w-9 sm:h-11 sm:w-11" />
+          <SaptapadiSymbol className="h-8 w-8 sm:h-10 sm:w-10" />
         </div>
 
         <div className="grid gap-6 sm:grid-cols-3">
@@ -116,23 +116,23 @@ export const WeddingDayPage: React.FC = () => {
               alt="Ceremonial Baraat Horse"
               className="float-soft w-56 -scale-x-100 drop-shadow-md sm:w-72"
             />
-            <div className="flex items-center justify-center gap-4">
+            <div className="flex w-full items-center justify-center gap-3 sm:gap-4">
               <img
                 src={dholakShehnaiImg}
                 alt="Baraat Dholak & Shehnai"
-                className="w-36 drop-shadow-sm sm:w-44"
+                className="w-[42%] max-w-[165px] drop-shadow-sm sm:w-44 sm:max-w-none"
               />
               <img
                 src={royalHathiImg}
                 alt="Royal Hathi"
-                className="float-soft w-36 opacity-95 drop-shadow-md sm:w-44"
+                className="float-soft w-[42%] max-w-[165px] opacity-95 drop-shadow-md sm:w-44 sm:max-w-none"
                 style={{ animationDelay: '0.9s' }}
               />
             </div>
           </div>
 
           <div className="space-y-4">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center justify-center gap-3 md:justify-start">
               <DiyaLampSymbol className="h-8 w-8" />
               <p className="eyebrow text-[#7A2E3A]">
                 {lang === 'gu' ? 'શાહી લગ્ન કાર્યક્રમ' : 'The Programme'}
@@ -161,7 +161,7 @@ export const WeddingDayPage: React.FC = () => {
               </motion.div>
             ))}
 
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href={VENUES.jasoliya.mapUrl}
                 target="_blank"

@@ -70,7 +70,7 @@ export const HomePage: React.FC = () => {
       <section className="relative overflow-hidden bg-hero pt-1">
         <ToranGarland />
 
-        <div className="relative mx-auto flex min-h-[780px] max-w-6xl flex-col items-center justify-between px-6 pt-10 text-center sm:pt-14">
+        <div className="relative mx-auto flex min-h-[560px] max-w-6xl flex-col items-center justify-between px-4 pt-6 text-center sm:min-h-[760px] sm:px-6 sm:pt-14">
           <MandalaWatermark className="absolute left-1/2 top-1/2 h-[min(145vw,52rem)] w-[min(145vw,52rem)] -translate-x-1/2 -translate-y-[56%]" />
 
           <motion.div
@@ -80,28 +80,28 @@ export const HomePage: React.FC = () => {
             className="relative z-10 flex flex-col items-center"
           >
             {/* Lord Ganesha + Twin Auspicious Sathiya Symbols */}
-            <div className="mb-4 flex items-center justify-center gap-4 sm:gap-6">
-              <SathiyaSymbol className="h-8 w-8 sm:h-10 sm:w-10" />
+            <div className="mb-3 flex items-center justify-center gap-3 sm:mb-4 sm:gap-6">
+              <SathiyaSymbol className="h-7 w-7 sm:h-10 sm:w-10" />
               <img
                 src={ganeshaImg}
                 alt="Lord Ganesha"
-                className="float-soft h-24 w-auto drop-shadow-sm sm:h-28"
+                className="float-soft h-20 w-auto drop-shadow-sm sm:h-28"
               />
-              <SathiyaSymbol className="h-8 w-8 sm:h-10 sm:w-10" />
+              <SathiyaSymbol className="h-7 w-7 sm:h-10 sm:w-10" />
             </div>
 
             <p className="eyebrow text-[#7A2E3A]">{t(WEDDING_DATA.invocations.primary, lang)}</p>
-            <p className="mt-4 text-sm font-light text-[#695054] sm:text-base">
+            <p className="mt-3 max-w-xs text-sm font-light text-[#695054] sm:mt-4 sm:max-w-none sm:text-base">
               {lang === 'gu'
                 ? 'નવાપરા પરિવાર આપને સહર્ષ આમંત્રિત કરે છે શુભ વિવાહમાં'
                 : 'Navapara Parivar joyfully invites you to the wedding of'}
             </p>
 
             <h1
-              className={`mt-4 font-light text-[#7A2E3A] ${
+              className={`mt-3 font-light text-[#7A2E3A] sm:mt-4 ${
                 lang === 'en'
-                  ? 'font-calligraphy text-7xl leading-[1.08] sm:text-9xl'
-                  : 'font-display text-6xl leading-[1.05] sm:text-8xl'
+                  ? 'font-calligraphy text-[3.1rem] leading-[1.1] sm:text-8xl lg:text-9xl'
+                  : 'font-display text-5xl leading-[1.05] sm:text-8xl'
               }`}
             >
               {t(WEDDING_DATA.couple.groom.name, lang)}{' '}
@@ -122,21 +122,21 @@ export const HomePage: React.FC = () => {
           </motion.div>
 
           {/* Bottom Palace + Properly Layered Flanking Hathi & Ghoda (z-20 in front of z-10 Mahel) */}
-          <div className="relative z-10 mt-8 flex w-full max-w-5xl items-end justify-center">
+          <div className="relative z-10 mt-6 flex w-full max-w-5xl items-end justify-center sm:mt-8">
             <img
               src={royalHathiImg}
               alt="Ceremonial Royal Elephant"
-              className="float-soft relative z-20 -mr-10 w-28 drop-shadow-[0_12px_24px_rgba(45,24,28,0.22)] sm:-mr-16 sm:w-52"
+              className="float-soft relative z-20 -mr-5 w-[24%] max-w-[100px] drop-shadow-[0_12px_24px_rgba(45,24,28,0.22)] sm:-mr-14 sm:max-w-[195px]"
             />
             <img
               src={marwadiMahelImg}
               alt="Marwadi Palace"
-              className="relative z-10 w-[62%] max-w-xl sm:w-[56%]"
+              className="relative z-10 w-[56%] max-w-xl sm:w-[54%]"
             />
             <img
               src={royalGhodaImg}
               alt="Ceremonial Wedding Horse"
-              className="float-soft relative z-20 -ml-10 w-28 drop-shadow-[0_12px_24px_rgba(45,24,28,0.22)] sm:-ml-16 sm:w-52"
+              className="float-soft relative z-20 -ml-5 w-[24%] max-w-[100px] drop-shadow-[0_12px_24px_rgba(45,24,28,0.22)] sm:-ml-14 sm:max-w-[195px]"
               style={{ animationDelay: '0.8s' }}
             />
           </div>
@@ -144,18 +144,18 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 2. MANGAL PARINAY — HINDU MARRIAGE SYMBOLS + COUPLE & PARENTS */}
-      <section className="bg-aurora-light relative overflow-hidden px-6 py-16 sm:py-24">
+      <section className="bg-aurora-light relative overflow-hidden px-5 py-14 sm:px-6 sm:py-24">
         <img
           src={floralCornerImg}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute -left-4 -top-4 w-28 opacity-90 sm:w-52"
+          className="pointer-events-none absolute -left-4 -top-4 w-20 opacity-75 sm:w-48 sm:opacity-90"
         />
         <img
           src={floralCornerImg}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute -right-4 -top-4 w-28 -scale-x-100 opacity-90 sm:w-52"
+          className="pointer-events-none absolute -right-4 -top-4 w-20 -scale-x-100 opacity-75 sm:w-48 sm:opacity-90"
         />
 
         <div className="relative z-10 mx-auto max-w-5xl text-center">
@@ -186,8 +186,8 @@ export const HomePage: React.FC = () => {
             </div>
 
             <div className="float-soft mx-auto flex items-end justify-center">
-              <img src={dulhaVarmalaImg} alt="Chi. Rushabh" className="h-52 w-auto sm:h-64" />
-              <img src={dulhanVarmalaImg} alt="Chi. Manushi" className="-ml-7 h-52 w-auto sm:-ml-9 sm:h-64" />
+              <img src={dulhaVarmalaImg} alt="Chi. Rushabh" className="h-44 w-auto sm:h-64" />
+              <img src={dulhanVarmalaImg} alt="Chi. Manushi" className="-ml-5 h-44 w-auto sm:-ml-9 sm:h-64" />
             </div>
 
             <div>
@@ -212,7 +212,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Sacred Hindu Marriage Symbol Strip */}
-          <div className="mx-auto mt-10 flex max-w-md items-center justify-center gap-6">
+          <div className="mx-auto mt-8 flex max-w-md items-center justify-center gap-4 sm:mt-10 sm:gap-6">
             <MangalKalashSymbol className="h-10 w-10" />
             <SathiyaSymbol className="h-9 w-9" />
             <AgniHavanKundSymbol className="h-10 w-10" />
@@ -252,7 +252,7 @@ export const HomePage: React.FC = () => {
           </h2>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-6 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
           {WEDDING_DATA.ceremonies.map((ceremony, index) => (
             <motion.div
               key={ceremony.id}
@@ -260,6 +260,7 @@ export const HomePage: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.55, delay: index * 0.08 }}
+              className="mx-auto w-full max-w-sm sm:max-w-none"
             >
               <Link
                 to={ceremony.route}
@@ -302,8 +303,8 @@ export const HomePage: React.FC = () => {
             />
           </div>
 
-          <div className="festive-card px-8 py-14 text-center">
-            <FloralCardCorners />
+          <div className="festive-card px-5 py-10 text-center sm:px-8 sm:py-14">
+            <FloralCardCorners sizeClass="w-14 sm:w-24" />
             <p className="eyebrow text-[#8A6B36]">
               {lang === 'gu' ? 'લગ્ન સ્થળ' : 'Wedding Venue'}
             </p>
@@ -314,7 +315,7 @@ export const HomePage: React.FC = () => {
               {t(VENUES.rudraksh.address, lang)}, {t(VENUES.rudraksh.city, lang)}
             </p>
 
-            <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
               <a
                 href={VENUES.rudraksh.mapUrl}
                 target="_blank"
@@ -341,12 +342,12 @@ export const HomePage: React.FC = () => {
       {/* 6. WARM REGARDS & WHATSAPP CONFIRMATION */}
       <section className="bg-aurora-light mx-auto max-w-5xl px-6 py-16 sm:py-24">
         <div className="grid gap-6 md:grid-cols-2">
-          <div className="festive-card flex flex-col justify-center px-8 py-12 text-center">
-            <FloralCardCorners />
+          <div className="festive-card flex flex-col justify-center px-5 py-10 text-center sm:px-8 sm:py-12">
+            <FloralCardCorners sizeClass="w-14 sm:w-24" />
             <p className="eyebrow text-[#8A6B36]">
               {t(WEDDING_DATA.family.eldersHeading, lang)}
             </p>
-            <div className="mt-5 space-y-1.5 font-display text-xl font-light text-[#2D181C]">
+            <div className="mt-5 space-y-1.5 font-display text-lg font-light text-[#2D181C] sm:text-xl">
               {WEDDING_DATA.family.elders.map((pair) => (
                 <React.Fragment key={pair.left.en}>
                   <p>{t(pair.left, lang)}</p>
@@ -359,12 +360,12 @@ export const HomePage: React.FC = () => {
             </p>
           </div>
 
-          <div className="festive-card flex flex-col justify-center px-8 py-12 text-center">
-            <FloralCardCorners />
+          <div className="festive-card flex flex-col justify-center px-5 py-10 text-center sm:px-8 sm:py-12">
+            <FloralCardCorners sizeClass="w-14 sm:w-24" />
             <p className="eyebrow text-[#8A6B36]">
               {t(WEDDING_DATA.digitalInviteNote.title, lang)}
             </p>
-            <div className="mt-4 space-y-1 font-display text-xl font-light text-[#2D181C]">
+            <div className="mt-4 space-y-1 font-display text-lg font-light text-[#2D181C] sm:text-xl">
               {WEDDING_DATA.family.sangeetHosts.map((host) => (
                 <p key={host.en}>{t(host, lang)}</p>
               ))}
@@ -376,7 +377,7 @@ export const HomePage: React.FC = () => {
               {t(WEDDING_DATA.digitalInviteNote.quote, lang)}
             </p>
 
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
               <a
                 href={buildWhatsAppUrl(
                   WEDDING_DATA.family.phones[0].raw,

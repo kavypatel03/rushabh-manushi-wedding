@@ -42,10 +42,18 @@
 
 .eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.7rem;
+  font-size: 0.62rem;
   font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 0.34em;
+  letter-spacing: 0.16em;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 640px) {
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+  }
 }
 
 .gold-text {
@@ -97,6 +105,11 @@
     inset 0 0 0 6px rgba(122, 46, 58, 0.35),
     0 18px 40px -28px rgba(122, 46, 58, 0.42);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.festive-card > :not([aria-hidden="true"]) {
+  position: relative;
+  z-index: 2;
 }
 
 .festive-card::after {
@@ -156,10 +169,11 @@
   background-color: #7A2E3A;
   color: #F8F5EC;
   border: 1px solid #C9A76A;
-  padding: 0.72rem 1.5rem;
+  padding: 0.72rem 1.25rem;
   font-size: 0.85rem;
   font-weight: 400;
   letter-spacing: 0.04em;
+  text-align: center;
   transition: background-color 0.25s ease, transform 0.2s ease;
 }
 
@@ -176,10 +190,11 @@
   background-color: transparent;
   color: #7A2E3A;
   border: 1px solid rgba(122, 46, 58, 0.52);
-  padding: 0.72rem 1.5rem;
+  padding: 0.72rem 1.25rem;
   font-size: 0.85rem;
   font-weight: 400;
   letter-spacing: 0.04em;
+  text-align: center;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
@@ -248,15 +263,15 @@
 
 @keyframes petalCornerBreathe {
   0%, 100% {
-    transform: scale(1) rotate(0deg);
+    transform: translateY(0px) scale(1);
   }
   50% {
-    transform: scale(1.03) rotate(1.5deg);
+    transform: translateY(-1.5px) scale(1.025);
   }
 }
 
 .petal-sway {
-  transform-origin: top left;
+  transform-origin: center;
   animation: petalCornerBreathe 6s ease-in-out infinite;
 }
 
