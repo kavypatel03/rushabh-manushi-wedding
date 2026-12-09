@@ -37,11 +37,12 @@ export const HaldiPage: React.FC = () => {
               key={i}
               src={i % 3 === 0 ? petalRoseImg : petalMarigoldImg}
               alt=""
-              initial={{ y: -30, x: `${(i * 41 + 6) % 95}vw`, opacity: 1 }}
+              style={{ left: `${(i * 41 + 6) % 94}%` }}
+              initial={{ y: -30, x: 0, opacity: 1 }}
               animate={{
-                y: '108vh',
+                y: '110vh',
                 rotate: i % 2 === 0 ? 360 : -360,
-                x: [`${(i * 41 + 6) % 95}vw`, `${((i * 41 + 6) % 95) + (i % 2 === 0 ? 4 : -4)}vw`],
+                x: [0, i % 2 === 0 ? 22 : -22, i % 2 === 0 ? -12 : 12, 0],
                 opacity: [1, 1, 0],
               }}
               transition={{ duration: 2.5 + (i % 4) * 0.45, ease: 'easeIn' }}

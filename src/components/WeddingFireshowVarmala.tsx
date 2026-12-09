@@ -297,8 +297,8 @@ export const WeddingFireshowVarmala: React.FC<{ lang: Language }> = ({ lang }) =
             <SathiyaSymbol className="h-7 w-7 shrink-0 sm:h-11 sm:w-11" />
             <p className="eyebrow text-[#8A6B36]">
               {lang === 'gu'
-                ? 'પ્રસંગ ૪ · શાહી લગ્ન દરબાર · આતશબાજી અને વરમાળા'
-                : 'Celebration 4 of 4 · Shahi Darbar, Fireshow & Varmala'}
+                ? 'પ્રસંગ ૪ · શાહી લગ્ન દરબાર · શુભ વરમાળા'
+                : 'Celebration 4 of 4 · Shahi Darbar & Sacred Varmala'}
             </p>
             <SathiyaSymbol className="h-7 w-7 shrink-0 sm:h-11 sm:w-11" />
           </div>
@@ -312,8 +312,8 @@ export const WeddingFireshowVarmala: React.FC<{ lang: Language }> = ({ lang }) =
             }`}
           >
             {lang === 'gu'
-              ? 'શાહી બારાત, આતશબાજી, વરમાળા અને પવિત્ર હસ્ત મેળાપ'
-              : 'Rushabh & Manushi — Baraat, Aerial Fireshow & Varmala'}
+              ? 'શાહી બારાત, વરમાળા અને પવિત્ર હસ્ત મેળાપ'
+              : 'Rushabh & Manushi — Royal Baraat, Varmala & Hast Melap'}
           </p>
           <GoldDiamondDivider className="my-5" />
           <p className="eyebrow text-[#695054]">
@@ -414,7 +414,7 @@ export const WeddingFireshowVarmala: React.FC<{ lang: Language }> = ({ lang }) =
               className="btn-festive cursor-pointer shadow-md"
             >
               <Flame className="h-4 w-4 text-[#EFE0BE]" />
-              {lang === 'gu' ? 'ભવ્ય આતશબાજી ચલાવો' : 'Launch Grand Fireshow'}
+              {lang === 'gu' ? 'શુભ વધામણાં' : 'Celebrate Royal Vivah'}
             </button>
             <button
               type="button"
@@ -423,7 +423,7 @@ export const WeddingFireshowVarmala: React.FC<{ lang: Language }> = ({ lang }) =
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <HeartHandshake className="h-3.5 w-3.5" />
-              {lang === 'gu' ? 'વરમાળા ફરી જુઓ' : 'Replay Varmala & Burst'}
+              {lang === 'gu' ? 'વરમાળા ફરી જુઓ' : 'Replay Varmala'}
             </button>
           </div>
         </div>

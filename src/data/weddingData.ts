@@ -299,14 +299,6 @@ export const WEDDING_DATA = {
             gu: 'કંકુ, હળદર અને પુષ્પોથી પવિત્ર મંડપ સ્તંભનું પૂજન.',
           },
         },
-        {
-          title: { en: 'Grah Shanti & Prasad', gu: 'ગ્રહ શાંતિ અને પ્રસાદ' },
-          timeOrOrder: { en: '9:30 AM', gu: 'સવારે ૯:૩૦' },
-          description: {
-            en: 'Vedic blessings for harmony before transitioning straight into Fun With Haldi.',
-            gu: 'શાંતિ પાઠ અને વડીલોના આશીર્વાદ બાદ હલ્દી ઉત્સવ.',
-          },
-        },
       ],
       highlights: [
         { en: 'Mango-leaf toran & brass Kalash sthapana', gu: 'આસોપાલવ તોરણ અને કળશ સ્થાપના' },
@@ -445,12 +437,12 @@ export const WEDDING_DATA = {
       route: '/wedding',
       title: { en: 'Wedding Day', gu: 'માંગલ પરિણય · શુભ લગ્ન' },
       subtitle: {
-        en: 'Royal Baraat, Fireshow, Varmala & Hast Melap',
-        gu: 'શાહી જાન પ્રસ્થાન, આતશબાજી, વરમાળા અને હસ્ત મેળાપ',
+        en: 'Royal Baraat, Varmala & Hast Melap',
+        gu: 'શાહી જાન પ્રસ્થાન, વરમાળા અને હસ્ત મેળાપ',
       },
       tagline: {
-        en: 'Royal elephants, decorated horses, grand fireworks, Varmala & sacred Hast Melap.',
-        gu: 'હાથી-ઘોડા, ભવ્ય આતશબાજી, વરમાળા અને પવિત્ર હસ્ત મેળાપના સાત ફેરા.',
+        en: 'Royal elephants, decorated horses, sacred Varmala & Hast Melap.',
+        gu: 'શણગારેલા હાથી-ઘોડા, મધુર શરણાઈ, વરમાળા અને પવિત્ર હસ્ત મેળાપના સાત ફેરા.',
       },
       dayLabel: { en: 'Day 2 · Grand Finale', gu: 'દિવસ ૨ · શુભ લગ્ન' },
       date: { en: 'Thursday, 28 January 2027', gu: 'ગુરૂવાર, તા. ૨૮-૦૧-૨૦૨૭' },
@@ -486,11 +478,11 @@ export const WEDDING_DATA = {
           },
         },
         {
-          title: { en: 'Grand Fireshow & Varmala', gu: 'આતશબાજી અને વરમાળા વિધિ' },
+          title: { en: 'Grand Floral Varmala Ceremony', gu: 'શુભ વરમાળા વિધિ' },
           timeOrOrder: { en: '6:15 PM · Rudraksh Farm', gu: 'સાંજે ૬:૧૫ · રૂદ્રાક્ષ ફાર્મ' },
           description: {
             en: 'Illuminated palace entrance as Rushabh & Manushi exchange floral garlands.',
-            gu: 'આકાશી આતશબાજી વચ્ચે વર-વધૂની ભવ્ય વરમાળા.',
+            gu: 'મહેલના પ્રાંગણમાં વર-વધૂની ભવ્ય વરમાળા વિધિ.',
           },
         },
         {

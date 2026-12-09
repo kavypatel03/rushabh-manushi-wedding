@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { PalaceLayout } from './components/PalaceLayout';
 import { RoyalEntrance } from './components/RoyalEntrance';
 import { LanguageProvider } from './context/LanguageProvider';
@@ -16,10 +16,16 @@ import marwadiMahelImg from './assets/custom/marwadi-mahel.webp';
 
 const VEIL_STORAGE_KEY = 'rm_shubh_patrika_unveiled';
 
+// If a user visits a direct clean path in production (e.g. /wedding), normalize it into #/wedding before HashRouter mounts
+if (typeof window !== 'undefined' && window.location.pathname !== '/' && !window.location.hash) {
+  window.history.replaceState(null, '', `/#${window.location.pathname}${window.location.search}`);
+}
+
 function AppRoutes() {
   const [isVeilOpen, setIsVeilOpen] = useState<boolean>(() => {
     if (typeof window === 'undefined') return true;
-    if (window.location.pathname !== '/') return true;
+    const hashRoute = window.location.hash.replace(/^#/, '');
+    if (hashRoute && hashRoute !== '/') return true;
     return window.sessionStorage.getItem(VEIL_STORAGE_KEY) === '1';
   });
   const [soundOn, setSoundOn] = useState(false);
@@ -89,9 +95,9 @@ function AppRoutes() {
 export function App() {
   return (
     <LanguageProvider>
-      <BrowserRouter>
+      <HashRouter>
         <AppRoutes />
-      </BrowserRouter>
+      </HashRouter>
     </LanguageProvider>
   );
 }
