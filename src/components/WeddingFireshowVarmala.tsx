@@ -44,6 +44,7 @@ const FIRE_PALETTES = [
 ];
 
 export const WeddingFireshowVarmala: React.FC<{ lang: Language }> = ({ lang }) => {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const rocketsRef = useRef<FireworkRocket[]>([]);
   const particlesRef = useRef<FireworkParticle[]>([]);
@@ -121,9 +122,14 @@ export const WeddingFireshowVarmala: React.FC<{ lang: Language }> = ({ lang }) =
 
     let frameId = 0;
     let tick = 0;
+    let lastTickMs = 0;
+    let isVisible = true;
 
-    const animate = () => {
+    const animate = (now: number) => {
+      if (!isVisible) return;
       frameId = window.requestAnimationFrame(animate);
+      if (now - lastTickMs < 15) return;
+      lastTickMs = now;
       tick += 1;
       const w = canvas.width;
       const h = canvas.height;
@@ -141,7 +147,7 @@ export const WeddingFireshowVarmala: React.FC<{ lang: Language }> = ({ lang }) =
       }
 
       // Ground palace rampart warm gold & crimson sparks
-      if (tick % 3 === 0) {
+      if (tick % 3 === 0 && particlesRef.current.length < 150) {
         [w * 0.1, w * 0.9].forEach((gx, idx) => {
           particlesRef.current.push({
             x: gx,
@@ -159,7 +165,7 @@ export const WeddingFireshowVarmala: React.FC<{ lang: Language }> = ({ lang }) =
         });
       }
 
-      if (tick % 50 === 0) {
+      if (tick % 56 === 0 && rocketsRef.current.length < 4) {
         launchRocket(w, h);
       }
 
@@ -169,30 +175,32 @@ export const WeddingFireshowVarmala: React.FC<{ lang: Language }> = ({ lang }) =
         r.y += r.vy;
         r.vy += 0.055;
 
-        particlesRef.current.push({
-          x: r.x,
-          y: r.y,
-          vx: (Math.random() - 0.5) * 0.4,
-          vy: 1.0,
-          alpha: 0.9,
-          decay: 0.055,
-          color: '#B8862D',
-          size: 2.2,
-          gravity: 0.02,
-          flicker: false,
-          trail: false,
-        });
+        if (particlesRef.current.length < 155) {
+          particlesRef.current.push({
+            x: r.x,
+            y: r.y,
+            vx: (Math.random() - 0.5) * 0.4,
+            vy: 1.0,
+            alpha: 0.9,
+            decay: 0.055,
+            color: '#B8862D',
+            size: 2.2,
+            gravity: 0.02,
+            flicker: false,
+            trail: false,
+          });
+        }
 
         if (r.y <= r.targetY || r.vy >= -0.8) {
-          flashAlphaRef.current = 0.08;
+          flashAlphaRef.current = 0.07;
           const count =
             r.pattern === 'willow'
-              ? 64
+              ? 44
               : r.pattern === 'doubleRing'
-                ? 72
+                ? 48
                 : r.pattern === 'strobe'
-                  ? 54
-                  : 68;
+                  ? 38
+                  : 46;
 
           for (let k = 0; k < count; k++) {
             const angle = (Math.PI * 2 * k) / count + (Math.random() - 0.5) * 0.1;
@@ -211,10 +219,10 @@ export const WeddingFireshowVarmala: React.FC<{ lang: Language }> = ({ lang }) =
               alpha: 1,
               decay:
                 r.pattern === 'willow'
-                  ? 0.0095
+                  ? 0.011
                   : r.pattern === 'strobe'
-                    ? 0.012
-                    : 0.015 + Math.random() * 0.009,
+                    ? 0.013
+                    : 0.016 + Math.random() * 0.009,
               color: r.palette[k % r.palette.length],
               size: r.pattern === 'willow' ? 2.2 : 1.8 + Math.random() * 1.4,
               gravity: r.pattern === 'willow' ? 0.065 : 0.044,
@@ -258,15 +266,40 @@ export const WeddingFireshowVarmala: React.FC<{ lang: Language }> = ({ lang }) =
       ctx.globalAlpha = 1;
     };
 
+    const observer =
+      typeof IntersectionObserver !== 'undefined' && sectionRef.current
+        ? new IntersectionObserver(
+            (entries) => {
+              const visible = entries[0]?.isIntersecting ?? true;
+              if (visible && !isVisible) {
+                isVisible = true;
+                frameId = window.requestAnimationFrame(animate);
+              } else if (!visible) {
+                isVisible = false;
+                window.cancelAnimationFrame(frameId);
+              }
+            },
+            { threshold: 0.02 }
+          )
+        : null;
+
+    if (observer && sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
     frameId = window.requestAnimationFrame(animate);
     return () => {
+      observer?.disconnect();
       window.cancelAnimationFrame(frameId);
       window.removeEventListener('resize', resize);
     };
   }, [launchRocket]);
 
   return (
-    <section className="relative overflow-hidden border-b-2 border-[#C9A76A] bg-gradient-to-b from-[#FDFBF6] via-[#F4ECDC] to-[#E6DCC8] pb-14 text-[#2D181C]">
+    <section
+      ref={sectionRef}
+      className="relative overflow-hidden border-b-2 border-[#C9A76A] bg-gradient-to-b from-[#FDFBF6] via-[#F4ECDC] to-[#E6DCC8] pb-14 text-[#2D181C]"
+    >
       {/* Heavy Royal Double Filigree Inner Border */}
       <div className="pointer-events-none absolute inset-2.5 z-20 rounded-2xl border border-[#C9A76A]/60 sm:inset-5 sm:rounded-3xl" />
       <div
@@ -328,13 +361,14 @@ export const WeddingFireshowVarmala: React.FC<{ lang: Language }> = ({ lang }) =
           key={varmalaCycle}
           className="relative mx-auto mt-8 flex max-w-5xl flex-col items-center justify-end pt-4"
         >
-          {/* Full crisp visibility of the Ivory-Gold Marwadi Mahel */}
+          {/* Full crisp visibility of the Ivory-Gold Marwadi Mahel (pure radial halo — zero Gaussian blur) */}
           <div className="relative flex w-full justify-center">
-            <div className="pointer-events-none absolute inset-x-12 bottom-6 top-8 rounded-full bg-radial from-[#FDFBF6] via-[#EFE0BE]/45 to-transparent blur-2xl" />
+            <div className="pointer-events-none absolute inset-x-12 bottom-6 top-8 rounded-full bg-radial from-[#FDFBF6]/90 via-[#EFE0BE]/45 to-transparent" />
             <img
               src={marwadiMahelImg}
               alt="Marwadi Palace"
-              className="relative z-10 w-full max-w-2xl drop-shadow-[0_18px_30px_rgba(122,46,58,0.16)]"
+              decoding="async"
+              className="relative z-10 w-full max-w-2xl"
             />
           </div>
 
@@ -342,20 +376,22 @@ export const WeddingFireshowVarmala: React.FC<{ lang: Language }> = ({ lang }) =
             <img
               src={royalGhodaImg}
               alt="Ceremonial Baraat Horse"
-              className="float-soft relative z-20 hidden w-36 -scale-x-100 drop-shadow-[0_12px_24px_rgba(45,24,28,0.22)] md:block lg:w-48"
+              decoding="async"
+              className="float-soft relative z-20 hidden w-36 -scale-x-100 md:block lg:w-48"
             />
 
             {/* Animated Dulha & Dulhan Varmala Exchange over Havan */}
             <div className="relative z-30 mx-1 flex items-end justify-center sm:mx-6">
               <motion.div
-                animate={{ scale: [0.9, 1.15, 0.9], opacity: [0.45, 0.8, 0.45] }}
+                animate={{ scale: [0.9, 1.15, 0.9], opacity: [0.4, 0.75, 0.4] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-                className="pointer-events-none absolute left-1/2 top-1/3 h-32 w-32 -translate-x-1/2 rounded-full bg-radial from-[#FDFBF6]/90 via-[#EFE0BE]/60 to-transparent blur-2xl sm:h-44 sm:w-44"
+                className="pointer-events-none absolute left-1/2 top-1/3 h-32 w-32 -translate-x-1/2 rounded-full bg-radial from-[#FDFBF6]/85 via-[#EFE0BE]/45 to-transparent sm:h-44 sm:w-44"
               />
 
               <motion.img
                 src={dulhaVarmalaImg}
                 alt="Rushabh holding Varmala garland"
+                decoding="async"
                 animate={{
                   x: [0, 12, 12, 0],
                   y: [0, -5, -2, 0],
@@ -367,17 +403,19 @@ export const WeddingFireshowVarmala: React.FC<{ lang: Language }> = ({ lang }) =
                   times: [0, 0.4, 0.78, 1],
                   ease: 'easeInOut',
                 }}
-                className="relative z-10 h-40 w-auto drop-shadow-[0_14px_28px_rgba(45,24,28,0.28)] sm:h-64 md:h-84"
+                style={{ willChange: 'transform' }}
+                className="relative z-10 h-40 w-auto sm:h-64 md:h-84"
               />
 
               {/* Sacred Agni Havan Kund Between Couple */}
               <div className="relative z-20 -mx-3 mb-2 flex flex-col items-center sm:-mx-6">
-                <AgniHavanKundSymbol className="h-10 w-10 drop-shadow-md sm:h-16 sm:w-16" />
+                <AgniHavanKundSymbol className="h-10 w-10 sm:h-16 sm:w-16" />
               </div>
 
               <motion.img
                 src={dulhanVarmalaImg}
                 alt="Manushi holding Varmala garland"
+                decoding="async"
                 animate={{
                   x: [0, -12, -12, 0],
                   y: [0, -5, -2, 0],
@@ -389,14 +427,16 @@ export const WeddingFireshowVarmala: React.FC<{ lang: Language }> = ({ lang }) =
                   times: [0, 0.4, 0.78, 1],
                   ease: 'easeInOut',
                 }}
-                className="relative z-10 h-40 w-auto drop-shadow-[0_14px_28px_rgba(45,24,28,0.28)] sm:h-64 md:h-84"
+                style={{ willChange: 'transform' }}
+                className="relative z-10 h-40 w-auto sm:h-64 md:h-84"
               />
             </div>
 
             <img
               src={royalHathiImg}
               alt="Royal Hathi"
-              className="float-soft relative z-20 hidden w-40 -scale-x-100 drop-shadow-[0_12px_24px_rgba(45,24,28,0.22)] md:block lg:w-52"
+              decoding="async"
+              className="float-soft relative z-20 hidden w-40 -scale-x-100 md:block lg:w-52"
               style={{ animationDelay: '0.8s' }}
             />
           </div>

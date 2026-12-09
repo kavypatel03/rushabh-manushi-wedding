@@ -96,7 +96,7 @@ export const RoyalEntrance: React.FC<RoyalEntranceProps> = ({ isOpen, onUnveil }
           animatingOpen ? 'pointer-events-none opacity-0' : 'opacity-100'
         }`}
       >
-        <div className="mb-6 inline-flex items-center gap-1 rounded-full border border-[#C9A76A]/55 bg-[#461820]/80 p-1 text-xs backdrop-blur-sm">
+        <div className="mb-6 inline-flex items-center gap-1 rounded-full border border-[#C9A76A]/55 bg-[#461820]/90 p-1 text-xs">
           <Languages className="ml-2 h-3.5 w-3.5 text-[#EFE0BE]" />
           <button
             type="button"

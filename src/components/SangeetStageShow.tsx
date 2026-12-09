@@ -27,6 +27,7 @@ interface SkyRocket {
 const PARTY_COLORS = ['#EFE0BE', '#C9A76A', '#38BDF8', '#F43F5E', '#A855F7'];
 
 export const SangeetStageShow: React.FC<{ lang: Language }> = ({ lang }) => {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const sparksRef = useRef<Spark[]>([]);
   const rocketsRef = useRef<SkyRocket[]>([]);
@@ -71,40 +72,44 @@ export const SangeetStageShow: React.FC<{ lang: Language }> = ({ lang }) => {
 
     let frameId = 0;
     let tick = 0;
+    let lastTickMs = 0;
+    let isVisible = true;
 
-    const animate = () => {
+    const animate = (now: number) => {
+      if (!isVisible) return;
       frameId = window.requestAnimationFrame(animate);
+      // Lock particle integration step around 60Hz so 90Hz/120Hz scrolling stays silky with consistent speed
+      if (now - lastTickMs < 15) return;
+      lastTickMs = now;
       tick += 1;
       const w = canvas.width;
       const h = canvas.height;
 
       ctx.globalCompositeOperation = 'destination-out';
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
       ctx.fillRect(0, 0, w, h);
       ctx.globalCompositeOperation = 'lighter';
 
       // Western Stage Wing Cold Pyro Fountains
-      if (pyroActive) {
+      if (pyroActive && sparksRef.current.length < 130) {
         [w * 0.11, w * 0.21, w * 0.79, w * 0.89].forEach((ex, idx) => {
-          for (let i = 0; i < 2; i++) {
-            const angle = -Math.PI / 2 + (idx < 2 ? 0.16 : -0.16) + (Math.random() - 0.5) * 0.24;
-            const speed = 3.4 + Math.random() * 3.8;
-            sparksRef.current.push({
-              x: ex,
-              y: h * 0.91,
-              vx: Math.cos(angle) * speed,
-              vy: Math.sin(angle) * speed,
-              alpha: 1,
-              decay: 0.02 + Math.random() * 0.014,
-              color: Math.random() > 0.25 ? '#FDE047' : '#EFE0BE',
-              size: 1.5 + Math.random() * 1.6,
-              gravity: 0.08,
-            });
-          }
+          const angle = -Math.PI / 2 + (idx < 2 ? 0.16 : -0.16) + (Math.random() - 0.5) * 0.24;
+          const speed = 3.4 + Math.random() * 3.8;
+          sparksRef.current.push({
+            x: ex,
+            y: h * 0.91,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.022 + Math.random() * 0.014,
+            color: Math.random() > 0.25 ? '#FDE047' : '#EFE0BE',
+            size: 1.5 + Math.random() * 1.5,
+            gravity: 0.08,
+          });
         });
       }
 
-      if (tick % 72 === 0) {
+      if (tick % 78 === 0 && rocketsRef.current.length < 4) {
         launchSkyshot(w, h);
       }
 
@@ -113,20 +118,22 @@ export const SangeetStageShow: React.FC<{ lang: Language }> = ({ lang }) => {
         r.y += r.vy;
         r.vy *= 0.99;
 
-        sparksRef.current.push({
-          x: r.x + (Math.random() - 0.5) * 2,
-          y: r.y + 4,
-          vx: (Math.random() - 0.5) * 0.4,
-          vy: 1.1,
-          alpha: 0.85,
-          decay: 0.055,
-          color: '#EFE0BE',
-          size: 1.8,
-          gravity: 0.03,
-        });
+        if (sparksRef.current.length < 150) {
+          sparksRef.current.push({
+            x: r.x + (Math.random() - 0.5) * 2,
+            y: r.y + 4,
+            vx: (Math.random() - 0.5) * 0.4,
+            vy: 1.1,
+            alpha: 0.85,
+            decay: 0.055,
+            color: '#EFE0BE',
+            size: 1.8,
+            gravity: 0.03,
+          });
+        }
 
         if (r.y <= r.targetY || r.vy > -1.4) {
-          const count = 46;
+          const count = 34;
           for (let k = 0; k < count; k++) {
             const angle = (Math.PI * 2 * k) / count + Math.random() * 0.1;
             const spd = 1.6 + Math.random() * 3.6;
@@ -136,9 +143,9 @@ export const SangeetStageShow: React.FC<{ lang: Language }> = ({ lang }) => {
               vx: Math.cos(angle) * spd,
               vy: Math.sin(angle) * spd,
               alpha: 1,
-              decay: 0.015 + Math.random() * 0.01,
+              decay: 0.017 + Math.random() * 0.01,
               color: k % 2 === 0 ? r.color : '#EFE0BE',
-              size: 1.7 + Math.random() * 1.7,
+              size: 1.7 + Math.random() * 1.6,
               gravity: 0.045,
             });
           }
@@ -166,8 +173,30 @@ export const SangeetStageShow: React.FC<{ lang: Language }> = ({ lang }) => {
       ctx.globalAlpha = 1;
     };
 
+    const observer =
+      typeof IntersectionObserver !== 'undefined' && sectionRef.current
+        ? new IntersectionObserver(
+            (entries) => {
+              const visible = entries[0]?.isIntersecting ?? true;
+              if (visible && !isVisible) {
+                isVisible = true;
+                frameId = window.requestAnimationFrame(animate);
+              } else if (!visible) {
+                isVisible = false;
+                window.cancelAnimationFrame(frameId);
+              }
+            },
+            { threshold: 0.02 }
+          )
+        : null;
+
+    if (observer && sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
     frameId = window.requestAnimationFrame(animate);
     return () => {
+      observer?.disconnect();
       window.cancelAnimationFrame(frameId);
       window.removeEventListener('resize', resize);
     };
@@ -176,7 +205,10 @@ export const SangeetStageShow: React.FC<{ lang: Language }> = ({ lang }) => {
   const beatSec = tempo === 'party' ? 0.65 : 1.15;
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#040610] via-[#0A1024] to-[#160B1E] pb-14 pt-12 text-[#F8F5EC]">
+    <section
+      ref={sectionRef}
+      className="relative overflow-hidden bg-gradient-to-b from-[#040610] via-[#0A1024] to-[#160B1E] pb-14 pt-12 text-[#F8F5EC]"
+    >
       {/* Overhead Concert Steel Lighting Truss + Moving Head Fixtures */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex h-6 items-center justify-around border-b border-[#C9A76A]/45 bg-[#0F172A]">
         {Array.from({ length: 14 }).map((_, i) => {
@@ -199,25 +231,37 @@ export const SangeetStageShow: React.FC<{ lang: Language }> = ({ lang }) => {
         </div>
       </div>
 
-      {/* Concert Laser & Volumetric Spotlight Cones */}
+      {/* Concert Laser & Spotlight Cones (radial/feathered linear gradients — zero CSS blur filters) */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <motion.div
           animate={{ rotate: [-24, 18, -24] }}
           transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ transformOrigin: '16% 0%' }}
-          className="absolute left-[14%] top-0 h-[125%] w-44 bg-gradient-to-b from-[#38BDF8]/22 via-[#38BDF8]/5 to-transparent blur-lg"
+          style={{
+            transformOrigin: '16% 0%',
+            background:
+              'linear-gradient(90deg, transparent 0%, rgba(56,189,248,0.16) 50%, transparent 100%)',
+          }}
+          className="absolute left-[14%] top-0 h-[120%] w-48 [mask-image:linear-gradient(to_bottom,black_15%,transparent_95%)]"
         />
         <motion.div
           animate={{ rotate: [22, -18, 22] }}
           transition={{ duration: 5.0, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ transformOrigin: '84% 0%' }}
-          className="absolute right-[14%] top-0 h-[125%] w-44 bg-gradient-to-b from-[#F43F5E]/22 via-[#A855F7]/6 to-transparent blur-lg"
+          style={{
+            transformOrigin: '84% 0%',
+            background:
+              'linear-gradient(90deg, transparent 0%, rgba(244,63,94,0.16) 50%, transparent 100%)',
+          }}
+          className="absolute right-[14%] top-0 h-[120%] w-48 [mask-image:linear-gradient(to_bottom,black_15%,transparent_95%)]"
         />
         <motion.div
           animate={{ rotate: [-14, 14, -14] }}
           transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ transformOrigin: '50% 0%' }}
-          className="absolute left-1/2 top-0 h-[125%] w-52 -translate-x-1/2 bg-gradient-to-b from-[#EFE0BE]/22 via-[#C9A76A]/6 to-transparent blur-xl"
+          style={{
+            transformOrigin: '50% 0%',
+            background:
+              'linear-gradient(90deg, transparent 0%, rgba(239,224,190,0.16) 50%, transparent 100%)',
+          }}
+          className="absolute left-1/2 top-0 h-[120%] w-56 -translate-x-1/2 [mask-image:linear-gradient(to_bottom,black_15%,transparent_95%)]"
         />
       </div>
 
@@ -308,7 +352,8 @@ export const SangeetStageShow: React.FC<{ lang: Language }> = ({ lang }) => {
                     scale: [1, 1.02, 1],
                   }}
                   transition={{ duration: beatSec * 2, repeat: Infinity, ease: 'easeInOut' }}
-                  className="relative z-20 h-64 w-auto object-contain drop-shadow-[0_14px_34px_rgba(0,0,0,0.75)] sm:h-80"
+                  style={{ willChange: 'transform' }}
+                  className="relative z-20 h-64 w-auto object-contain sm:h-80"
                 />
               ) : (
                 <div className="relative z-20 flex h-64 items-center justify-center sm:h-80">

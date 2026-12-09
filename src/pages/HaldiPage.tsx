@@ -46,7 +46,7 @@ export const HaldiPage: React.FC = () => {
                 opacity: [1, 1, 0],
               }}
               transition={{ duration: 2.5 + (i % 4) * 0.45, ease: 'easeIn' }}
-              className="absolute top-0 h-7 w-7 object-contain drop-shadow-sm"
+              className="absolute top-0 h-7 w-7 object-contain"
             />
           ))}
         </div>

@@ -85,7 +85,8 @@ export const HomePage: React.FC = () => {
               <img
                 src={ganeshaImg}
                 alt="Lord Ganesha"
-                className="float-soft h-20 w-auto drop-shadow-sm sm:h-28"
+                decoding="async"
+                className="float-soft h-20 w-auto sm:h-28"
               />
               <SathiyaSymbol className="h-7 w-7 sm:h-10 sm:w-10" />
             </div>
@@ -126,17 +127,20 @@ export const HomePage: React.FC = () => {
             <img
               src={royalHathiImg}
               alt="Ceremonial Royal Elephant"
-              className="float-soft relative z-20 -mr-5 w-[24%] max-w-[100px] drop-shadow-[0_12px_24px_rgba(45,24,28,0.22)] sm:-mr-14 sm:max-w-[195px]"
+              decoding="async"
+              className="float-soft relative z-20 -mr-5 w-[24%] max-w-[100px] sm:-mr-14 sm:max-w-[195px]"
             />
             <img
               src={marwadiMahelImg}
               alt="Marwadi Palace"
+              decoding="async"
               className="relative z-10 w-[56%] max-w-xl sm:w-[54%]"
             />
             <img
               src={royalGhodaImg}
               alt="Ceremonial Wedding Horse"
-              className="float-soft relative z-20 -ml-5 w-[24%] max-w-[100px] drop-shadow-[0_12px_24px_rgba(45,24,28,0.22)] sm:-ml-14 sm:max-w-[195px]"
+              decoding="async"
+              className="float-soft relative z-20 -ml-5 w-[24%] max-w-[100px] sm:-ml-14 sm:max-w-[195px]"
               style={{ animationDelay: '0.8s' }}
             />
           </div>

@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import floralCornerImg from '../assets/custom/floral-corner.webp';
 import floralToranImg from '../assets/custom/floral-toran.webp';
 
@@ -11,11 +10,9 @@ export const MandalaWatermark: React.FC<{ className?: string; dark?: boolean }> 
   const inner = dark ? 'rgba(201,167,106,0.2)' : 'rgba(201,167,106,0.22)';
 
   return (
-    <motion.svg
+    <svg
       viewBox="0 0 240 240"
-      className={`pointer-events-none select-none ${className}`}
-      animate={{ rotate: 360 }}
-      transition={{ duration: 140, repeat: Infinity, ease: 'linear' }}
+      className={`mandala-spin pointer-events-none select-none ${className}`}
       fill="none"
       aria-hidden="true"
     >
@@ -33,7 +30,7 @@ export const MandalaWatermark: React.FC<{ className?: string; dark?: boolean }> 
           <circle cx="120" cy="82" r="1.6" fill={inner} />
         </g>
       ))}
-    </motion.svg>
+    </svg>
   );
 };
 

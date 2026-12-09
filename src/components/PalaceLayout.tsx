@@ -77,12 +77,12 @@ export const PalaceLayout: React.FC<PalaceLayoutProps> = ({
     >
       <AmbientParticles theme={particleTheme} />
 
-      {/* Clean Minimal Sticky Top Header */}
+      {/* Clean Minimal Sticky Top Header (solid translucent surface avoids heavy backdrop-filter scroll lag) */}
       <header
-        className={`fixed inset-x-0 top-0 z-40 h-16 border-b backdrop-blur-md transition-colors duration-300 ${
+        className={`fixed inset-x-0 top-0 z-40 h-16 border-b transition-colors duration-300 ${
           isDarkStage
-            ? 'border-[#C9A76A]/35 bg-[#1B090F]/92 text-[#F8F5EC]'
-            : 'border-[#C9A76A]/45 bg-[#F8F5EC]/95 text-[#2D181C]'
+            ? 'border-[#C9A76A]/35 bg-[#1B090F]/97 text-[#F8F5EC]'
+            : 'border-[#C9A76A]/45 bg-[#F8F5EC]/98 text-[#2D181C]'
         }`}
       >
         <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-5 sm:px-8">
@@ -315,17 +315,20 @@ export const PalaceLayout: React.FC<PalaceLayoutProps> = ({
           <img
             src={royalHathiImg}
             alt="Left Ceremonial Royal Hathi"
-            className="relative z-20 -mr-5 w-[24%] max-w-[96px] drop-shadow-[0_10px_20px_rgba(0,0,0,0.45)] sm:-mr-14 sm:max-w-[176px]"
+            decoding="async"
+            className="relative z-20 -mr-5 w-[24%] max-w-[96px] sm:-mr-14 sm:max-w-[176px]"
           />
           <img
             src={marwadiMahelImg}
             alt="Marwadi Palace"
+            decoding="async"
             className="relative z-10 w-[56%] max-w-md sm:w-[50%]"
           />
           <img
             src={royalHathiImg}
             alt="Right Ceremonial Royal Hathi"
-            className="relative z-20 -ml-5 w-[24%] max-w-[96px] -scale-x-100 drop-shadow-[0_10px_20px_rgba(0,0,0,0.45)] sm:-ml-14 sm:max-w-[176px]"
+            decoding="async"
+            className="relative z-20 -ml-5 w-[24%] max-w-[96px] -scale-x-100 sm:-ml-14 sm:max-w-[176px]"
           />
         </div>
       </footer>

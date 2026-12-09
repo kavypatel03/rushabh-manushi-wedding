@@ -72,7 +72,8 @@ export const SangeetPage: React.FC = () => {
             <img
               src={dholakShehnaiImg}
               alt="Dholak, Tabla & Shehnai"
-              className="float-soft w-64 drop-shadow-[0_12px_28px_rgba(201,167,106,0.2)] sm:w-80"
+              decoding="async"
+              className="float-soft w-64 sm:w-80"
             />
           </div>
 

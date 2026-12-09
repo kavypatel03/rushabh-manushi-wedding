@@ -19,7 +19,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 80px;
     font-family: var(--font-sans);
     font-weight: 300;
@@ -63,22 +62,18 @@
   color: transparent;
 }
 
-/* Animated shimmer wash to keep stationery backgrounds lively */
+/* Crisp static layered Ivory washes (zero per-frame gradient repaint for 90-120fps scroll) */
 .bg-hero {
   background:
     radial-gradient(ellipse at 50% 95%, rgba(201, 167, 106, 0.24) 0%, transparent 62%),
-    linear-gradient(120deg, #F8F5EC 0%, #EFE8D8 38%, #FBF8F1 55%, #E6DCC8 100%);
-  background-size: 200% 200%;
-  animation: silkWashShift 16s ease-in-out infinite;
+    linear-gradient(125deg, #F8F5EC 0%, #EFE8D8 45%, #E6DCC8 100%);
 }
 
 .bg-aurora-light {
   background:
-    radial-gradient(circle at 18% 22%, rgba(201, 167, 106, 0.16) 0%, transparent 45%),
-    radial-gradient(circle at 82% 78%, rgba(122, 46, 58, 0.08) 0%, transparent 48%),
-    linear-gradient(125deg, #F8F5EC 0%, #F4EFE2 50%, #F9F5EB 100%);
-  background-size: 160% 160%;
-  animation: silkWashShift 14s ease-in-out infinite;
+    radial-gradient(circle at 18% 22%, rgba(201, 167, 106, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(122, 46, 58, 0.07) 0%, transparent 48%),
+    linear-gradient(135deg, #F8F5EC 0%, #F4EFE2 50%, #F9F5EB 100%);
 }
 
 /* Deep Heritage Burgundy band (#7A2E3A -> #551E27) */
@@ -93,7 +88,7 @@
   background-color: #E6DCC8;
 }
 
-/* Printed Ivory Elegance double-hairline stationery card with eye-catching subtle sheen */
+/* Printed Ivory Elegance double-hairline stationery card tuned for 120Hz scroll performance */
 .festive-card {
   position: relative;
   overflow: hidden;
@@ -103,8 +98,8 @@
   box-shadow:
     inset 0 0 0 5px #FDFBF6,
     inset 0 0 0 6px rgba(122, 46, 58, 0.35),
-    0 18px 40px -28px rgba(122, 46, 58, 0.42);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    0 12px 24px -18px rgba(122, 46, 58, 0.28);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
 }
 
 .festive-card > :not([aria-hidden="true"]) {
@@ -112,29 +107,9 @@
   z-index: 2;
 }
 
-.festive-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    rgba(239, 224, 190, 0.28) 46%,
-    rgba(255, 255, 255, 0.45) 50%,
-    rgba(201, 167, 106, 0.22) 54%,
-    transparent 80%
-  );
-  transform: translateX(-140%);
-  animation: cardSheen 7.5s ease-in-out infinite;
-}
-
 .festive-card:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    inset 0 0 0 5px #FDFBF6,
-    inset 0 0 0 6px rgba(122, 46, 58, 0.65),
-    0 24px 46px -24px rgba(122, 46, 58, 0.46);
+  transform: translateY(-3px);
+  border-color: #7A2E3A;
 }
 
 /* Arched Jharokha celebration card */
@@ -147,16 +122,13 @@
   box-shadow:
     inset 0 0 0 5px #FDFBF6,
     inset 0 0 0 6px rgba(122, 46, 58, 0.35),
-    0 18px 40px -28px rgba(122, 46, 58, 0.32);
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    0 12px 24px -18px rgba(122, 46, 58, 0.25);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
 }
 
 .arch-card:hover {
-  transform: translateY(-6px);
-  box-shadow:
-    inset 0 0 0 5px #FDFBF6,
-    inset 0 0 0 6px rgba(122, 46, 58, 0.88),
-    0 24px 48px -24px rgba(122, 46, 58, 0.42);
+  transform: translateY(-5px);
+  border-color: #7A2E3A;
 }
 
 /* Pill buttons */
@@ -243,36 +215,19 @@
   animation: sealPulse 2.6s ease-in-out infinite;
 }
 
-@keyframes silkWashShift {
-  0%, 100% {
-    background-position: 0% 40%;
-  }
-  50% {
-    background-position: 100% 60%;
+@keyframes mandalaSpin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
-@keyframes cardSheen {
-  0%, 58% {
-    transform: translateX(-140%);
-  }
-  82%, 100% {
-    transform: translateX(140%);
-  }
-}
-
-@keyframes petalCornerBreathe {
-  0%, 100% {
-    transform: translateY(0px) scale(1);
-  }
-  50% {
-    transform: translateY(-1.5px) scale(1.025);
-  }
+.mandala-spin {
+  will-change: transform;
+  animation: mandalaSpin 140s linear infinite;
 }
 
 .petal-sway {
   transform-origin: center;
-  animation: petalCornerBreathe 6s ease-in-out infinite;
 }
 
 @keyframes ambientPetalFall {
